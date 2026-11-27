@@ -147,6 +147,8 @@
     "settings.sound.desc.touch": "All the game's sound, music too",
     "settings.sound.name": "Sound",
     "settings.title": "Settings",
+    "settings.touch_controls.desc": "The on-screen stick and buttons, for a touch screen. Turn off if you only use a controller or keyboard",
+    "settings.touch_controls.name": "On-screen controls",
     "settings.unreadable.confirm_delete": "Delete the save from {when} for good?",
     "settings.unreadable.delete": "Delete",
     "settings.unreadable.desc": "From {when}. Export it to mend by hand or ask for help on the Discord.",

@@ -732,6 +732,26 @@ function AutoEquipSetting({ ui, client }: ScreenProps): JSX.Element {
     );
 }
 
+// Hidden entirely rather than shown disabled on a mouse/keyboard screen: there's nothing on
+// screen for it to turn off there in the first place.
+function TouchControlsSetting({ ui, client }: ScreenProps): JSX.Element | null {
+    if (!isCoarsePointer) {
+        return null;
+    }
+    return (
+        <Setting
+            name={t("settings.touch_controls.name")}
+            text={t("settings.touch_controls.desc")}
+        >
+            <Toggle
+                on={ui.display.touchControls}
+                label={t("settings.touch_controls.name")}
+                onToggle={() => client.toggleTouchControls()}
+            />
+        </Setting>
+    );
+}
+
 function FrameRateSetting({ ui, client }: ScreenProps): JSX.Element {
     return (
         <Setting name={t("settings.frame_rate.name")} text={t("settings.frame_rate.desc")}>
@@ -1015,6 +1035,7 @@ export function SettingsPanel({
                         </Setting>
                         <GearPanelSetting ui={ui} client={client} />
                         <PickupTimerSetting ui={ui} client={client} />
+                        <TouchControlsSetting ui={ui} client={client} />
                         <FrameRateSetting ui={ui} client={client} />
                     </SettingsSection>
                 </div>
@@ -3475,7 +3496,7 @@ function RunScreen({ ui, client }: ScreenProps): JSX.Element {
                     />
                 )
             )}
-            {isCoarsePointer && hud && !ui.cinematic && (
+            {isCoarsePointer && ui.display.touchControls && hud && !ui.cinematic && (
                 <TouchControls
                     inventory={getMap(hud.mapId).fight || hud.blessings ? [] : hud.inventory}
                     overlay={ui.overlay}

@@ -2217,6 +2217,10 @@ export class GameClient implements GameFrameHandler {
         this.setDisplay({ puzzleHelper: !this.display.puzzleHelper });
     }
 
+    toggleTouchControls(): void {
+        this.setDisplay({ touchControls: !this.display.touchControls });
+    }
+
     toggleAutoPause(): void {
         this.setDisplay({ pauseOnBlur: !this.display.pauseOnBlur });
     }

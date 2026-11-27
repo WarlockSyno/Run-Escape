@@ -13,6 +13,10 @@ export type DisplaySettings = {
     // (GameView.drawScabarasHelper): at Entry, and at any raid level once it's been beaten
     // (SaveData.scabarasBeaten)
     puzzleHelper: boolean;
+    // The on-screen stick and buttons (TouchControls), on a touch screen. Off for a player who
+    // only uses a controller or keyboard there (a handheld with its own physical buttons, like a
+    // Retroid Pocket, is still a touch screen as far as the browser's concerned)
+    touchControls: boolean;
     // A run pauses when the window loses focus or the tab is hidden
     pauseOnBlur: boolean;
     // The quest tracker on the HUD is open (Q, or its title, opens and shuts it)
@@ -75,6 +79,7 @@ export function getDefaultDisplaySettings(): DisplaySettings {
         screenShake: !reducedMotion,
         pickupTimers: true,
         puzzleHelper: true,
+        touchControls: true,
         pauseOnBlur: true,
         questTracker: true,
         damagePanel: false,
@@ -106,6 +111,9 @@ export function loadDisplaySettings(): DisplaySettings {
             }
             if (typeof data.puzzleHelper === "boolean") {
                 settings.puzzleHelper = data.puzzleHelper;
+            }
+            if (typeof data.touchControls === "boolean") {
+                settings.touchControls = data.touchControls;
             }
             if (typeof data.pauseOnBlur === "boolean") {
                 settings.pauseOnBlur = data.pauseOnBlur;
